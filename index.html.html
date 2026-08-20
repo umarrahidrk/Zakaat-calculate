@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زکوٰۃ کا میزان — حساب و رہنمائی (فقہ حنفی)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-deep: #0B3D39;
+    --teal: #0F5048;
+    --teal-mid: #17685D;
+    --teal-soft: #E7EFE9;
+    --brass: #B4892E;
+    --brass-light: #D7B15C;
+    --maroon: #7A2E2E;
+    --paper: #FBF6E8;
+    --paper-warm: #F6EFDC;
+    --ink: #17241F;
+    --ink-soft: #3D4A44;
+    --line: rgba(11,61,57,0.16);
+    --shadow: 0 18px 40px -22px rgba(11,61,57,0.45);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Nastaliq Urdu','Inter',serif;
+    line-height:2.15;
+    font-size:18px;
+  }
+  .num, input, select, .num-font{
+    font-family:'Inter','Noto Nastaliq Urdu',sans-serif;
+  }
+  h1,h2,h3,h4{
+    font-family:'Noto Nastaliq Urdu',serif;
+    font-weight:700;
+    color:var(--teal-deep);
+    line-height:1.9;
+    margin:0 0 .5em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+
+  /* subtle geometric texture */
+  .pattern-bg{
+    position:absolute;inset:0;pointer-events:none;opacity:.06;
+    background-image:
+      radial-gradient(circle at 1px 1px, var(--teal-deep) 1.4px, transparent 1.4px);
+    background-size:26px 26px;
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;top:0;z-index:40;
+    background:rgba(251,246,232,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:12px;padding-bottom:12px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:var(--teal-deep);}
+  .brand svg{width:26px;height:26px;}
+  nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;font-size:15px;}
+  nav ul a{text-decoration:none;color:var(--ink-soft);border-bottom:2px solid transparent;padding-bottom:3px;transition:.2s;}
+  nav ul a:hover{color:var(--teal-deep);border-color:var(--brass);}
+  nav ul{display:none;}
+  @media(min-width:760px){nav ul{display:flex;}}
+
+  /* ===== HERO ===== */
+  header.hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,var(--teal-deep) 0%, var(--teal) 78%, var(--teal-mid) 100%);
+    color:var(--paper);
+    padding:70px 0 56px;
+  }
+  header.hero .pattern-bg{opacity:.08;
+    background-image:radial-gradient(circle at 1px 1px, var(--brass-light) 1.4px, transparent 1.4px);
+  }
+  .hero-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;}
+  .eyebrow{
+    font-family:'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;
+    font-size:12.5px;color:var(--brass-light);border:1px solid rgba(215,177,92,.5);
+    padding:6px 16px;border-radius:999px;
+  }
+  header.hero h1{color:var(--paper);font-size:44px;max-width:680px;margin:0;}
+  header.hero p.sub{color:#DCE9E3;max-width:560px;font-size:18px;margin:0;}
+
+  /* mizan (balance scale) svg */
+  .mizan-wrap{margin:18px 0 6px;}
+  #mizanBeam{transform-origin:250px 92px;transition:transform .6s cubic-bezier(.4,0,.2,1);}
+  #panLeft, #panRight{transition:transform .6s cubic-bezier(.4,0,.2,1);}
+
+  .hero-status{
+    font-family:'Inter',sans-serif;background:rgba(255,255,255,.08);
+    border:1px solid rgba(215,177,92,.35);border-radius:12px;
+    padding:14px 26px;font-size:15px;color:var(--paper);max-width:520px;
+  }
+  .hero-status b{color:var(--brass-light);font-family:'Noto Nastaliq Urdu',serif;font-size:17px;}
+
+  /* ===== SECTION GENERIC ===== */
+  section{padding:58px 0;position:relative;}
+  section.alt{background:var(--paper-warm);}
+  .kicker{
+    display:flex;align-items:center;gap:10px;color:var(--brass);
+    font-size:14px;font-family:'Inter',sans-serif;letter-spacing:.06em;margin-bottom:10px;
+  }
+  .kicker .star{font-size:15px;}
+  .lede{color:var(--ink-soft);max-width:720px;font-size:17px;}
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);
+  }
+  .grid2{display:grid;grid-template-columns:1fr;gap:18px;}
+  @media(min-width:720px){.grid2{grid-template-columns:1fr 1fr;}}
+  .grid3{display:grid;grid-template-columns:1fr;gap:16px;}
+  @media(min-width:720px){.grid3{grid-template-columns:repeat(3,1fr);}}
+
+  .divider{
+    display:flex;align-items:center;gap:14px;margin:14px 0 28px;color:var(--brass);
+  }
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--line);}
+
+  ul.tick{list-style:none;padding:0;margin:0;}
+  ul.tick li{position:relative;padding-right:26px;margin-bottom:10px;color:var(--ink-soft);}
+  ul.tick li::before{content:'✦';position:absolute;right:0;top:2px;color:var(--brass);font-size:14px;}
+
+  .stat-box{
+    background:var(--teal-soft);border:1px solid rgba(11,61,57,.14);
+    border-radius:12px;padding:16px 18px;text-align:center;
+  }
+  .stat-box .num{font-size:26px;font-weight:700;color:var(--teal-deep);}
+  .stat-box .lbl{font-size:14px;color:var(--ink-soft);margin-top:4px;}
+
+  table{width:100%;border-collapse:collapse;font-size:16px;}
+  th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);}
+  th{color:var(--teal-deep);font-family:'Inter',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.04em;}
+
+  .note{
+    border-right:3px solid var(--brass);background:#FFF8E8;
+    padding:12px 16px;border-radius:8px;font-size:15.5px;color:var(--ink-soft);
+  }
+  .note.warn{border-color:var(--maroon);background:#FBEDED;}
+
+  /* masarif */
+  .masarif-item{
+    display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:16px;
+  }
+  .masarif-num{
+    flex:none;width:40px;height:40px;border-radius:50%;
+    background:var(--teal-deep);color:var(--brass-light);
+    display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-weight:700;
+  }
+
+  /* ===== CALCULATOR ===== */
+  .calc{
+    background:var(--teal-deep);color:var(--paper);border-radius:20px;padding:32px;
+    box-shadow:var(--shadow);
+  }
+  .calc h2{color:var(--paper);}
+  .calc .lede{color:#CFE0D9;}
+  .calc-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px;}
+  @media(min-width:720px){.calc-grid{grid-template-columns:1fr 1fr;}}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field label{font-size:14.5px;color:#CFE0D9;font-family:'Inter',sans-serif;}
+  .field input, .field select{
+    background:rgba(255,255,255,.07);border:1px solid rgba(215,177,92,.35);
+    color:#fff;padding:11px 12px;border-radius:8px;font-size:16px;
+  }
+  .field input::placeholder{color:#9FB6AE;}
+  .field small{color:#9FB6AE;font-family:'Inter',sans-serif;font-size:12.5px;}
+  .rates-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(255,255,255,.05);
+    padding:16px;border-radius:12px;margin-top:22px;border:1px dashed rgba(215,177,92,.4);
+  }
+  .toggle{display:flex;align-items:center;gap:8px;font-family:'Inter',sans-serif;font-size:14px;color:#CFE0D9;margin-top:16px;}
+  .result{
+    margin-top:26px;background:rgba(255,255,255,.08);border-radius:14px;padding:22px;
+    border:1px solid rgba(215,177,92,.4);text-align:center;
+  }
+  .result .amount{font-size:34px;font-weight:700;color:var(--brass-light);font-family:'Inter',sans-serif;}
+  .result .verdict{font-size:17px;margin-top:6px;}
+  .result .breakdown{
+    margin-top:16px;text-align:right;font-size:14.5px;color:#CFE0D9;font-family:'Inter',sans-serif;
+    border-top:1px solid rgba(255,255,255,.14);padding-top:14px;
+  }
+  .result .breakdown div{display:flex;justify-content:space-between;padding:4px 0;}
+
+  footer{background:var(--teal-deep);color:#CFE0D9;padding:40px 0 30px;font-size:14.5px;}
+  footer .wrap{display:flex;flex-direction:column;gap:10px;}
+  footer b{color:var(--brass-light);}
+
+  .faq details{
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px;
+  }
+  .faq summary{cursor:pointer;font-weight:700;color:var(--teal-deep);font-size:17px;}
+  .faq p{margin:10px 0 0;color:var(--ink-soft);font-size:16px;}
+
+  @media(max-width:600px){
+    header.hero h1{font-size:32px;}
+    body{font-size:16.5px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="1.6"><path d="M12 3v18M6 7h12M4 7l2-3M20 7l-2-3M4 7l2 8a3 3 0 0 0 6 0L10 7M20 7l-2 8a3 3 0 0 1-6 0"/></svg>
+      زکوٰۃ کا میزان
+    </div>
+    <ul>
+      <li><a href="#tعارف">تعارف</a></li>
+      <li><a href="#nisab">نصاب</a></li>
+      <li><a href="#assets">اثاثے</a></li>
+      <li><a href="#calc">کیلکولیٹر</a></li>
+      <li><a href="#masarif">مصارف</a></li>
+      <li><a href="#faq">سوالات</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="pattern-bg"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">فقہ حنفی کے مطابق</span>
+    <h1>اپنے مال کو نصاب کے میزان میں تولیں</h1>
+    <p class="sub">زکوٰۃ اسلام کے پانچ بنیادی ارکان میں سے ایک ہے۔ یہاں آپ کو زکوٰۃ کے احکام کی مکمل، آسان اور فقہ حنفی کے مطابق تفصیل ملے گی، ساتھ ہی ایک ایسا کیلکولیٹر بھی جو آپ کے موجودہ سونے چاندی کے نرخ اور اثاثوں کی بنیاد پر روزانہ کی بنیاد پر درست حساب لگا کر بتائے گا کہ آپ پر کتنی زکوٰۃ واجب ہے۔</p>
+
+    <div class="mizan-wrap">
+      <svg width="260" height="150" viewBox="0 0 500 160">
+        <line x1="250" y1="92" x2="250" y2="150" stroke="var(--brass-light)" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="250" cy="90" r="8" fill="var(--brass-light)"/>
+        <g id="mizanBeam">
+          <line x1="60" y1="92" x2="440" y2="92" stroke="var(--brass-light)" stroke-width="6" stroke-linecap="round"/>
+          <g id="panLeft">
+            <line x1="80" y1="92" x2="80" y2="130" stroke="var(--brass-light)" stroke-width="2.5"/>
+            <path d="M50 130 Q80 158 110 130" stroke="var(--brass-light)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+          <g id="panRight">
+            <line x1="420" y1="92" x2="420" y2="130" stroke="var(--brass-light)" stroke-width="2.5"/>
+            <path d="M390 130 Q420 158 450 130" stroke="var(--brass-light)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-status" id="heroStatus">
+      نیچے کیلکولیٹر میں اپنی معلومات درج کریں — میزان خود بخود آپ کے مال اور نصاب کا فرق دکھائے گا۔
+    </div>
+  </div>
+</header>
+
+<section id="tعارف">
+  <div class="wrap">
+    <div class="kicker"><span class="star">✦</span> تعارف</div>
+    <h2>زکوٰۃ کیا ہے؟</h2>
+    <p class="lede">زکوٰۃ لغوی اعتبار سے پاکیزگی اور بڑھوتری کے معنی میں آتی ہے، اور شرعی اصطلاح میں اس سے مراد ایک مقررہ مقدار مال ہے جو اللہ تعالیٰ نے صاحبِ نصاب مسلمان پر ہر سال مستحقین کے لیے فرض کیا ہے۔ یہ محض ایک مالی معاملہ نہیں بلکہ عبادت ہے، جس کے ذریعے مال پاک ہوتا ہے اور معاشرے میں دولت کی منصفانہ گردش قائم رہتی ہے۔</p>
+    <div class="divider"></div>
+    <div class="grid3">
+      <div class="card"><h3 style="font-size:19px">رکنِ اسلام</h3><p style="color:var(--ink-soft);margin:0">زکوٰۃ اسلام کے پانچ بنیادی ارکان میں سے ایک ہے اور صاحبِ نصاب پر اس کی ادائیگی فرض ہے۔</p></div>
+      <div class="card"><h3 style="font-size:19px">مال کی پاکیزگی</h3><p style="color:var(--ink-soft);margin:0">زکوٰۃ کی ادائیگی سے باقی ماندہ مال حلال اور پاک ہو جاتا ہے اور اس میں برکت پیدا ہوتی ہے۔</p></div>
+      <div class="card"><h3 style="font-size:19px">معاشرتی توازن</h3><p style="color:var(--ink-soft);margin:0">زکوٰۃ کے ذریعے مالدار اور غریب طبقے کے درمیان معاشی توازن اور بھائی چارہ قائم رہتا ہے۔</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="conditions">
+  <div class="wrap">
+    <div class="kicker"><span class="star">✦</span> شرائط</div>
+    <h2>زکوٰۃ کن پر فرض ہے؟</h2>
+    <p class="lede">فقہ حنفی کے مطابق درج ذیل شرائط پائے جانے پر زکوٰۃ فرض ہو جاتی ہے:</p>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <ul class="tick">
+          <li><b>مسلمان ہونا</b> — زکوٰۃ صرف مسلمان پر فرض ہے۔</li>
+          <li><b>عاقل و بالغ ہونا</b> — نابالغ اور غیر عاقل شخص پر زکوٰۃ فرض نہیں، البتہ حنفی مسلک میں سرپرست کو ان کے مال میں سے زکوٰۃ نکالنے کی ضرورت نہیں۔</li>
+          <li><b>آزاد ہونا</b> — غلام پر زکوٰۃ فرض نہیں تھی (اب یہ مسئلہ عملاً موجود نہیں)۔</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul class="tick">
+          <li><b>صاحبِ نصاب ہونا</b> — مال، قرضوں اور بنیادی ضروریات سے زائد، مقررہ نصاب کے برابر یا اس سے زیادہ ہو۔</li>
+          <li><b>مال کا نامی ہونا</b> — یعنی ایسا مال جس میں بڑھوتری کی صلاحیت ہو (نقدی، سونا چاندی، مالِ تجارت وغیرہ)۔</li>
+          <li><b>حولانِ حول</b> — نصاب پر مکمل ایک قمری سال (٣٥٤ دن تقریباً) گزر جانا۔ سال کے دوران نصاب میں کمی بیشی ہو تو سال کے آغاز اور اختتام پر نصاب کا ہونا معتبر ہے۔</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nisab">
+  <div class="wrap">
+    <div class="kicker"><span class="star">✦</span> نصاب</div>
+    <h2>نصاب کی مقدار</h2>
+    <p class="lede">نصاب وہ کم از کم مقدارِ مال ہے جس کے مالک ہونے پر زکوٰۃ فرض ہوتی ہے۔ فقہ حنفی میں سونے اور چاندی کے لیے الگ الگ نصاب مقرر ہیں:</p>
+    <div class="grid3" style="margin-top:18px">
+      <div class="stat-box"><div class="num">۸۷.۴۸ گرام</div><div class="lbl">سونے کا نصاب (ساڑھے سات تولہ)</div></div>
+      <div class="stat-box"><div class="num">۶۱۲.۳۶ گرام</div><div class="lbl">چاندی کا نصاب (ساڑھے باون تولہ)</div></div>
+      <div class="stat-box"><div class="num">۲.۵٪</div><div class="lbl">زکوٰۃ کی شرح (چالیسواں حصہ)</div></div>
+    </div>
+    <div class="note" style="margin-top:20px">
+      <b>اہم اصول:</b> اگر کسی شخص کے پاس صرف سونا ہو، کوئی نقدی، چاندی یا مالِ تجارت نہ ہو، تو سونے کا اپنا نصاب (۸۷.۴۸ گرام) معتبر ہوگا۔ لیکن اگر نقدی، چاندی، مالِ تجارت یا مخلوط اثاثے ہوں تو فقہ حنفی کی راجح رائے کے مطابق نصاب کا حساب <b>چاندی کی قیمت</b> کے مطابق کیا جاتا ہے، کیونکہ چاندی کا نصاب عموماً کم رقم پر مکمل ہو جاتا ہے، جو مستحقین کے لیے زیادہ فائدہ مند ہے۔ یہی وجہ ہے کہ آج کل عموماً چاندی کی قیمت کی بنیاد پر نصاب شمار کیا جاتا ہے۔
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="assets">
+  <div class="wrap">
+    <div class="kicker"><span class="star">✦</span> اثاثے</div>
+    <h2>کن اشیاء پر زکوٰۃ واجب ہے؟</h2>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <h3 style="font-size:19px">زکوٰۃ واجب ہونے والے اثاثے</h3>
+        <ul class="tick">
+          <li>نقدی — گھر یا بینک میں موجود رقم</li>
+          <li>سونا اور چاندی — زیورات سمیت (چاہے پہننے کے لیے ہوں یا رکھے ہوں)</li>
+          <li>مالِ تجارت — کاروبار کے لیے رکھا گیا مال بمعہ منافع</li>
+          <li>قابلِ وصول قرض — جو دوسروں سے وصول ہونا ہو اور واپسی کی توقع ہو</li>
+          <li>حصص اور سرمایہ کاری کی مالیت (بمطابق نیت و نوعیت)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:19px">زکوٰۃ سے مستثنیٰ اثاثے</h3>
+        <ul class="tick">
+          <li>ذاتی رہائشی گھر اور اس کا سامان</li>
+          <li>ذاتی استعمال کی گاڑی</li>
+          <li>روزمرہ پہننے کے کپڑے اور برتن</li>
+          <li>وہ جائیداد جو رہائش یا ذاتی استعمال کے لیے ہو، تجارت کی نیت سے نہ ہو</li>
+          <li>کاروباری آلات و مشینری جو خود استعمال ہوں (فروخت کے لیے نہ ہوں)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note warn" style="margin-top:20px">
+      <b>فقہ حنفی کی خصوصیت:</b> بعض دیگر مسالک کے برعکس، فقہ حنفی میں عورت کے ذاتی استعمال کے زیورات (سونا و چاندی) پر بھی زکوٰۃ واجب ہوتی ہے، چاہے وہ پہننے کے لیے ہی کیوں نہ ہوں۔ البتہ ہیرے، جواہرات اور دیگر پتھر جو زیور کا حصہ ہوں اور خود قیمتی دھات نہ ہوں، ان پر زکوٰۃ واجب نہیں، سوائے اس کے کہ وہ تجارت کی نیت سے رکھے گئے ہوں۔
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--brass-light)"><span class="star">✦</span> کیلکولیٹر</div>
+    <div class="calc">
+      <h2>اپنی زکوٰۃ کا حساب لگائیں</h2>
+      <p class="lede">نیچے آج کے سونے چاندی کے نرخ درج کریں (چونکہ نرخ روزانہ بدلتے ہیں، براہِ کرم اپنے شہر کے صرافہ بازار سے آج کا نرخ دیکھ کر درج کریں)، پھر اپنے اثاثوں کی تفصیل بھریں — میزان اور نتیجہ خود بخود اپڈیٹ ہو جائے گا۔</p>
+
+      <div class="rates-row">
+        <div class="field">
+          <label>آج سونے کی قیمت فی گرام (روپے) — ۲۴ قیراط</label>
+          <input type="number" id="goldRate" class="num" value="27500" min="0">
+          <small>آج کی تاریخ: <span id="todayDate"></span> — نرخ اپنی مقامی مارکیٹ سے تصدیق کر لیں</small>
+        </div>
+        <div class="field">
+          <label>آج چاندی کی قیمت فی گرام (روپے)</label>
+          <input type="number" id="silverRate" class="num" value="340" min="0">
+          <small>روزانہ اپڈیٹ کریں تاکہ حساب درست رہے</small>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="field">
+          <label>نقدی — گھر اور بینک میں موجود رقم (روپے)</label>
+          <input type="number" id="cash" class="num" placeholder="0" min="0">
+        </div>
+        <div class="field">
+          <label>سونا — کل وزن (گرام)</label>
+          <input type="number" id="goldGrams" class="num" placeholder="0" min="0">
+        </div>
+        <div class="field">
+          <label>چاندی — کل وزن (گرام)</label>
+          <input type="number" id="silverGrams" class="num" placeholder="0" min="0">
+        </div>
+        <div class="field">
+          <label>مالِ تجارت / کاروباری اسٹاک کی مالیت (روپے)</label>
+          <input type="number" id="stock" class="num" placeholder="0" min="0">
+        </div>
+        <div class="field">
+          <label>قابلِ وصول قرض جو دوسروں سے لینا ہے (روپے)</label>
+          <input type="number" id="receivable" class="num" placeholder="0" min="0">
+        </div>
+        <div class="field">
+          <label>سرمایہ کاری / حصص کی موجودہ مالیت (روپے)</label>
+          <input type="number" id="investment" class="num" placeholder="0" min="0">
+        </div>
+        <div class="field">
+          <label>واجب الادا قرض — جو آپ نے دینا ہے (روپے)</label>
+          <input type="number" id="debts" class="num" placeholder="0" min="0">
+        </div>
+      </div>
+
+      <label class="toggle">
+        <input type="checkbox" id="onlyGold">
+        میرے پاس صرف سونا ہے، کوئی نقدی، چاندی یا مالِ تجارت نہیں (نصاب سونے کے حساب سے لگائیں)
+      </label>
+
+      <div class="result">
+        <div class="verdict" id="verdictText">تفصیل درج کریں تاکہ حساب سامنے آئے</div>
+        <div class="amount" id="zakatAmount">— روپے</div>
+        <div class="breakdown" id="breakdown"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="masarif">
+  <div class="wrap">
+    <div class="kicker"><span class="star">✦</span> مصارف</div>
+    <h2>زکوٰۃ کن پر خرچ کی جائے؟</h2>
+    <p class="lede">قرآن مجید میں زکوٰۃ کے آٹھ مصارف بیان کیے گئے ہیں۔ فقہ حنفی کے مطابق ان میں سے کسی بھی مستحق کو زکوٰۃ کا مالک بنا کر دینا ضروری ہے:</p>
+    <div class="grid2" style="margin-top:18px">
+      <div class="masarif-item"><div class="masarif-num">۱</div><div><b>فقراء</b><p style="margin:4px 0 0;color:var(--ink-soft)">وہ لوگ جن کے پاس نصاب سے کم مال ہو۔</p></div></div>
+      <div class="masarif-item"><div class="masarif-num">۲</div><div><b>مساکین</b><p style="margin:4px 0 0;color:var(--ink-soft)">وہ لوگ جن کے پاس بالکل مال نہ ہو یا انتہائی نادار ہوں۔</p></div></div>
+      <div class="masarif-item"><div class="masarif-num">۳</div><div><b>عاملینِ زکوٰۃ</b><p style="margin:4px 0 0;color:var(--ink-soft)">زکوٰۃ جمع اور تقسیم کرنے پر مامور اہلکار۔</p></div></div>
+      <div class="masarif-item"><div class="masarif-num">۴</div><div><b>مؤلفۃ القلوب</b><p style="margin:4px 0 0;color:var(--ink-soft)">وہ لوگ جن کی دلجوئی مقصود ہو (فقہ حنفی میں اس مصرف کا حکم دورِ نبویؐ کے بعد کے حالات کے تابع ہے)۔</p></div></div>
+      <div class="masarif-item"><div class="masarif-num">۵</div><div><b>رقاب</b><p style="margin:4px 0 0;color:var(--ink-soft)">غلاموں کی آزادی کے لیے (آج کل عملاً موجود نہیں)۔</p></div></div>
+      <div class="masarif-item"><div class="masarif-num">۶</div><div><b>غارمین</b><p style="margin:4px 0 0;color:var(--ink-soft)">مقروض افراد جن کے قرض ان کے مال سے زیادہ ہوں۔</p></div></div>
+      <div class="masarif-item"><div class="masarif-num">۷</div><div><b>فی سبیل اللہ</b><p style="margin:4px 0 0;color:var(--ink-soft)">دینی و رفاہی مقاصد میں مصروف حاجت مند افراد۔</p></div></div>
+      <div class="masarif-item"><div class="masarif-num">۸</div><div><b>ابنِ سبیل</b><p style="margin:4px 0 0;color:var(--ink-soft)">مسافر جو سفر کے دوران وسائل سے محروم ہو جائے، اگرچہ وطن میں مالدار ہو۔</p></div></div>
+    </div>
+    <div class="note" style="margin-top:20px">فقہ حنفی کے مطابق زکوٰۃ اپنے والدین، اولاد، اور میاں بیوی کو نہیں دی جا سکتی۔ البتہ بھائی بہن، چچا، ماموں اور دیگر مستحق رشتہ داروں کو زکوٰۃ دینا نہ صرف جائز بلکہ افضل ہے۔</div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker"><span class="star">✦</span> سوالات</div>
+    <h2>اکثر پوچھے گئے سوالات</h2>
+    <div class="faq" style="margin-top:18px">
+      <details>
+        <summary>حول (سال) کیسے شمار ہوتا ہے؟</summary>
+        <p>جس دن آپ کا مال پہلی بار نصاب کے برابر ہوا، اسی تاریخ سے قمری کیلنڈر کے مطابق ایک سال (تقریباً ۳۵۴ دن) شمار کریں۔ سال کے دوران مال میں کمی بیشی ہوتی رہے تو کوئی حرج نہیں، بس سال کے شروع اور اختتام پر نصاب کے برابر یا زیادہ مال ہونا چاہیے۔</p>
+      </details>
+      <details>
+        <summary>کیا تنخواہ ملتے ہی اس پر زکوٰۃ واجب ہو جاتی ہے؟</summary>
+        <p>نہیں، تنخواہ پر زکوٰۃ اسی وقت واجب ہوگی جب وہ آپ کے دیگر زکوٰۃ والے مال کے ساتھ مل کر نصاب تک پہنچے اور اس پر ایک سال گزر جائے۔</p>
+      </details>
+      <details>
+        <summary>کیا رہائشی پلاٹ یا گھر پر زکوٰۃ ہے؟</summary>
+        <p>اگر پلاٹ یا گھر خود رہائش کے لیے یا مستقبل میں ذاتی رہائش کی نیت سے لیا گیا ہے تو اس پر زکوٰۃ نہیں۔ لیکن اگر خرید و فروخت (تجارت) کی نیت سے لیا گیا ہے تو اس کی موجودہ مالیت پر زکوٰۃ واجب ہوگی۔</p>
+      </details>
+      <details>
+        <summary>کیا زیورات پر زکوٰۃ معاف ہے اگر وہ پہنے جاتے ہوں؟</summary>
+        <p>فقہ حنفی میں نہیں — سونے چاندی کے زیورات پر زکوٰۃ واجب ہے چاہے وہ پہننے کے لیے استعمال ہوں یا رکھے ہوئے ہوں۔ یہ حنفی مسلک کی دوسرے مسالک سے ایک نمایاں فرق ہے۔</p>
+      </details>
+      <details>
+        <summary>اگر مجھ پر قرض ہے تو کیا زکوٰۃ میں کمی ہوگی؟</summary>
+        <p>جی ہاں، واجب الادا قرض (جو فوری یا قریبی مدت میں دینا ہے) کل زکوٰۃ والے مال سے منہا کر لیا جاتا ہے، اور باقی ماندہ مال پر نصاب اور زکوٰۃ کا حساب لگایا جاتا ہے۔</p>
+      </details>
+      <details>
+        <summary>زکوٰۃ کی ادائیگی کا بہترین وقت کیا ہے؟</summary>
+        <p>زکوٰۃ حول مکمل ہوتے ہی واجب ہو جاتی ہے اور فوری ادا کرنا افضل ہے۔ بہت سے لوگ سہولت کے لیے رمضان میں ادا کرتے ہیں تاکہ ثواب میں اضافہ ہو، لیکن یہ شرعاً ضروری نہیں۔</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="idare">
+  <div class="wrap">
+    <div class="kicker"><span class="star">✦</span> رہنمائی</div>
+    <h2>مستند دینی اداروں سے رابطہ کریں</h2>
+    <p class="lede">زکوٰۃ کے کسی پیچیدہ یا مخصوص مسئلے میں حتمی رہنمائی کے لیے درج ذیل مستند جامعات کے دارالافتاء سے رابطہ کیا جا سکتا ہے:</p>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:6px">جامعہ بنوریہ ٹاؤن، کراچی</h3>
+        <p style="color:var(--ink-soft);margin:0 0 4px">Jamia Binoria Town, Karachi</p>
+        <p class="num" style="margin:0;color:var(--teal-deep);font-weight:600">021-111-522-111</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:6px">جامعہ اشرفیہ، لاہور</h3>
+        <p style="color:var(--ink-soft);margin:0 0 4px">Jamia Ashrafia, Lahore</p>
+        <p class="num" style="margin:0;color:var(--teal-deep);font-weight:600">042-37429591</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:6px">جامعہ دارالعلوم کراچی</h3>
+        <p style="color:var(--ink-soft);margin:0 0 4px">Jamia Darul Uloom, Karachi</p>
+        <p class="num" style="margin:0;color:var(--teal-deep);font-weight:600">021-35049774</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:6px">جامعہ فاروقیہ، کراچی</h3>
+        <p style="color:var(--ink-soft);margin:0 0 4px">Jamia Farooqia, Karachi</p>
+        <p class="num" style="margin:0;color:var(--teal-deep);font-weight:600">021-34571132</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px">نمبرز عوامی ذرائع سے حاصل کیے گئے ہیں — رابطہ کرنے سے پہلے ادارے کی ویب سائٹ سے تصدیق کر لیں کیونکہ نمبرز وقت کے ساتھ تبدیل ہو سکتے ہیں۔</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>یاد رہے:</b> یہ ویب سائٹ عمومی رہنمائی کے لیے تیار کی گئی ہے اور فقہ حنفی کی عمومی تعلیمات پر مبنی ہے۔ ہر فرد کے مالی حالات مختلف ہو سکتے ہیں، اس لیے حتمی اور تفصیلی مسئلے کے لیے اپنے علاقے کے مستند عالم دین یا مفتی سے ضرور رجوع کریں۔</div>
+    <div>سونے چاندی کے نرخ روزانہ بدلتے ہیں — درست حساب کے لیے کیلکولیٹر میں ہمیشہ آج کا نرخ خود درج کریں۔</div>
+    <div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(215,177,92,.25);color:#9FB6AE;font-family:'Inter',sans-serif;font-size:13.5px">
+      تیار کردہ از: <b>عمر راہی</b> &nbsp;|&nbsp; ای میل: umarrahi@gmail.com &nbsp;|&nbsp; واٹس ایپ: 03497879859
+    </div>
+  </div>
+</footer>
+
+<script>
+  // today's date (Urdu-friendly, Gregorian shown for reference)
+  const today = new Date();
+  document.getElementById('todayDate').textContent = today.toLocaleDateString('ur-PK', {year:'numeric', month:'long', day:'numeric'});
+
+  const GOLD_NISAB_G = 87.48;
+  const SILVER_NISAB_G = 612.36;
+  const ZAKAT_RATE = 0.025;
+
+  const ids = ['cash','goldGrams','silverGrams','stock','receivable','investment','debts','goldRate','silverRate'];
+  const el = {};
+  ids.forEach(id => el[id] = document.getElementById(id));
+  const onlyGold = document.getElementById('onlyGold');
+
+  const heroStatus = document.getElementById('heroStatus');
+  const verdictText = document.getElementById('verdictText');
+  const zakatAmount = document.getElementById('zakatAmount');
+  const breakdown = document.getElementById('breakdown');
+  const panLeft = document.getElementById('panLeft');
+  const panRight = document.getElementById('panRight');
+  const beam = document.getElementById('mizanBeam');
+
+  function num(id){ const v = parseFloat(el[id].value); return isNaN(v) ? 0 : v; }
+  function fmt(n){ return Math.round(n).toLocaleString('en-PK'); }
+
+  function calculate(){
+    const goldRate = num('goldRate');
+    const silverRate = num('silverRate');
+
+    const goldValue = num('goldGrams') * goldRate;
+    const silverValue = num('silverGrams') * silverRate;
+    const cash = num('cash');
+    const stock = num('stock');
+    const receivable = num('receivable');
+    const investment = num('investment');
+    const debts = num('debts');
+
+    const grossAssets = cash + goldValue + silverValue + stock + receivable + investment;
+    const netAssets = Math.max(0, grossAssets - debts);
+
+    let nisabValue, nisabLabel;
+    if (onlyGold.checked) {
+      nisabValue = GOLD_NISAB_G * goldRate;
+      nisabLabel = 'سونے کی بنیاد پر (۸۷.۴۸ گرام)';
+    } else {
+      nisabValue = SILVER_NISAB_G * silverRate;
+      nisabLabel = 'چاندی کی بنیاد پر (۶۱۲.۳۶ گرام)';
+    }
+
+    breakdown.innerHTML = `
+      <div><span>کل زکوٰۃ والے اثاثے</span><span>${fmt(grossAssets)} روپے</span></div>
+      <div><span>منہا واجب الادا قرض</span><span>- ${fmt(debts)} روپے</span></div>
+      <div><span>خالص زکوٰۃ کے قابل مال</span><span>${fmt(netAssets)} روپے</span></div>
+      <div><span>نصاب کی حد ${nisabLabel}</span><span>${fmt(nisabValue)} روپے</span></div>
+    `;
+
+    if (netAssets <= 0) {
+      verdictText.textContent = 'ابھی تک کوئی رقم درج نہیں کی گئی۔';
+      zakatAmount.textContent = '— روپے';
+      heroStatus.innerHTML = 'نیچے کیلکولیٹر میں اپنی معلومات درج کریں — میزان خود بخود آپ کے مال اور نصاب کا فرق دکھائے گا۔';
+      setTilt(0);
+      return;
+    }
+
+    if (netAssets >= nisabValue) {
+      const zakat = netAssets * ZAKAT_RATE;
+      verdictText.textContent = 'مبارک ہو — آپ کا مال نصاب تک پہنچ چکا ہے، آپ پر زکوٰۃ واجب ہے:';
+      zakatAmount.textContent = fmt(zakat) + ' روپے';
+      heroStatus.innerHTML = `آپ کا مال نصاب سے <b>${fmt(netAssets - nisabValue)} روپے</b> زیادہ ہے — واجب زکوٰۃ: <b>${fmt(zakat)} روپے</b> (سالانہ، بشرطیکہ اس مال پر ایک قمری سال مکمل ہو چکا ہو)`;
+      const ratio = Math.min(1, (netAssets - nisabValue) / (nisabValue || 1));
+      setTilt(-6 - ratio * 8);
+    } else {
+      verdictText.textContent = 'آپ کا مال ابھی نصاب تک نہیں پہنچا — زکوٰۃ فرض نہیں۔';
+      zakatAmount.textContent = '0 روپے';
+      heroStatus.innerHTML = `نصاب تک پہنچنے میں <b>${fmt(nisabValue - netAssets)} روپے</b> باقی ہیں۔`;
+      const ratio = Math.min(1, (nisabValue - netAssets) / (nisabValue || 1));
+      setTilt(6 + ratio * 8);
+    }
+  }
+
+  function setTilt(deg){
+    beam.style.transform = `rotate(${deg}deg)`;
+  }
+
+  ids.forEach(id => el[id].addEventListener('input', calculate));
+  onlyGold.addEventListener('change', calculate);
+  calculate();
+</script>
+</body>
+</html>
